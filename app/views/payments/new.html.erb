@@ -1,0 +1,35 @@
+<h2>Enter Payment Details</h2>
+
+<%= form_with url: payments_path, method: :post do %>
+  <div style="margin-bottom: 1rem;">
+    <label for="card_number" style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Card Number</label>
+    <%= text_field_tag :card_number, nil, style: 'width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;' %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="month" style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Month</label>
+    <%= text_field_tag :month, nil, style: 'width: 48%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; margin-right: 4%;' %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="year" style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Year</label>
+    <%= text_field_tag :year, nil, style: 'width: 48%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;' %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="verification_value" style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Verification Value (CVV)</label>
+    <%= text_field_tag :verification_value, nil, style: 'width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;' %>
+  </div>
+
+  <%= submit_tag "Pay Now", style: 'background-color: #4caf50; color: white; border: none; padding: 1rem 2rem; border-radius: 25px; font-size: 1rem; cursor: pointer; font-weight: bold; text-transform: uppercase; transition: background-color 0.3s ease;' %>
+<% end %>
+
+<script>
+  // Optional: Adding hover effect to submit button
+  document.querySelector('input[type="submit"]').addEventListener('mouseover', function() {
+    this.style.backgroundColor = '#388e3c';
+  });
+  document.querySelector('input[type="submit"]').addEventListener('mouseout', function() {
+    this.style.backgroundColor = '#4caf50';
+  });
+</script>

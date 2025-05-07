@@ -1,0 +1,20 @@
+<h2>Search Results</h2>
+
+<% if @line_items.any? %>
+  <div class="row">
+    <% @line_items.each do |item| %>
+      <% store = item.store %>
+      <div class="col-md-4 mb-3">
+        <div class="card p-3 shadow">
+          <h5><%= store.Gadget_name %></h5>
+          <p><strong>Brand:</strong> <%= store.Brand %></p>
+          <p><strong>Type:</strong> <%= store.Type %></p>
+          <p><strong>Price:</strong> ₹<%= store.price %></p>
+          <%= button_to "Add to Cart", line_items_path(store_id: store.id), method: :post, class: "btn btn-success" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>No matching gadgets found in any cart.</p>
+<% end %>

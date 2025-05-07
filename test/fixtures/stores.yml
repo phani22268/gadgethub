@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  Gadget_name: MyString
+  Brand: MyString
+  Type: MyString
+  price: 1
+
+two:
+  Gadget_name: MyString
+  Brand: MyString
+  Type: MyString
+  price: 1

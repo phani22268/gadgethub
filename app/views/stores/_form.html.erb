@@ -1,0 +1,131 @@
+<% content_for :title, "New Store" %>
+
+<!-- Head Section for CSS -->
+<head>
+  <style>
+    /* General Form Styling */
+    .form-container {
+      width: 80%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Error message styling */
+    .error-messages {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 20px;
+      background-color: #ffe6e6;
+      padding: 15px;
+      border: 1px solid red;
+      border-radius: 5px;
+    }
+
+    .error-messages h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .error-messages ul {
+      margin-top: 10px;
+    }
+
+    .error-messages li {
+      list-style-type: none;
+    }
+
+    /* Form input styling */
+    .form-container div {
+      margin-bottom: 20px;
+    }
+
+    .form-container label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .form-container input[type="text"],
+    .form-container input[type="number"],
+    .form-container input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+
+    .form-container input[type="file"] {
+      padding: 4px;
+    }
+
+    /* Submit button styling */
+    .form-container input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .form-container input[type="submit"]:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+
+<!-- Body Section -->
+<div class="form-container">
+
+  <%= form_with(model: store) do |form| %>
+    <% if store.errors.any? %>
+      <div class="error-messages">
+        <h2><%= pluralize(store.errors.count, "error") %> prohibited this store from being saved:</h2>
+        <ul>
+          <% store.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :Gadget_name %>
+      <%= form.text_field :Gadget_name %>
+    </div>
+
+    <div>
+      <%= form.label :Brand %>
+      <%= form.text_field :Brand %>
+    </div>
+
+    <div>
+      <%= form.label :Type %>
+      <%= form.text_field :Type %>
+    </div>
+
+    <div>
+      <%= form.label :price %>
+      <%= form.number_field :price %>
+    </div>
+
+    <div>
+      <%= form.label :store_image %>
+      <%= form.file_field :store_image %>
+    </div>
+
+    <div>
+      <%= form.submit "Create Store" %>
+    </div>
+  <% end %>
+</div>

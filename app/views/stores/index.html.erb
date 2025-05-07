@@ -1,0 +1,124 @@
+<head>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-top: 30px;
+    }
+
+    /* Main container for the stores */
+    #stores {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      padding: 30px;
+    }
+
+    /* Individual store card style */
+    .store-card {
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hover effect for the store cards */
+    .store-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Store image styling */
+    .store-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Title and text styles */
+    .store-card h3 {
+      font-size: 1.2rem;
+      color: #222;
+      margin: 15px 0 5px;
+    }
+
+    .store-card p {
+      font-size: 0.95rem;
+      color: #666;
+      margin: 4px 0;
+    }
+
+    .store-card a {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #007bff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .store-card a:hover {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    /* New store button */
+    .new-store-link {
+      display: block;
+      width: max-content;
+      margin: 40px auto 20px;
+      font-size: 1rem;
+      background-color: transparent;
+      color: #007bff;
+      padding: 10px 20px;
+      border: 2px solid #007bff;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .new-store-link:hover {
+      background-color: #007bff;
+      color: white;
+    }
+  </style>
+</head>
+
+<p style="color: green; text-align: center;"><%= notice %></p>
+
+<% content_for :title, "Stores" %>
+<h1>Stores</h1>
+
+<div id="stores">
+  <% @stores.each do |store| %>
+    <div class="store-card">
+      <% if store.store_image.attached? %>
+        <%= image_tag store.store_image %>
+      <% else %>
+        <%= image_tag "placeholder.jpg" %>
+      <% end %>
+
+      <h3><%= store.Gadget_name %></h3>
+      <p><strong>Brand:</strong> <%= store.Brand %></p>
+      <p><strong>Type:</strong> <%= store.Type %></p>
+      <p><strong>Price:</strong> ₹<%= store.price %></p>
+      
+      <%= link_to "Show this store", store_path(store) %>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "New store", new_store_path, class: "new-store-link" %>

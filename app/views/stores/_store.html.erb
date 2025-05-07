@@ -1,0 +1,70 @@
+<head>
+  <style>
+    /* Style the div containing store information */
+    .store-info-container {
+      width: 80%;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Style the individual paragraph containing store details */
+    .store-info-container p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    /* Style the strong labels */
+    .store-info-container strong {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    /* Style the image */
+    .store-info-container img {
+      display: block;
+      margin: 20px auto;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    /* Add responsive design for small screens */
+    @media (max-width: 600px) {
+      .store-info-container {
+        width: 95%;
+      }
+
+      .store-info-container p {
+        font-size: 14px;
+      }
+
+      .store-info-container img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+
+<!-- Body Section for Store Info -->
+<div class="store-info-container">
+  <p>
+    <strong>Gadget name:</strong> <%= store.Gadget_name %>
+  </p>
+  <p>
+    <strong>Brand:</strong> <%= store.Brand %>
+  </p>
+  <p>
+    <strong>Type:</strong> <%= store.Type %>
+  </p>
+  <p>
+    <strong>Price:</strong> <%= store.price %>
+  </p>
+  
+  <!-- Display the image if attached -->
+  <%= image_tag store.store_image, height: "200", width: "250" if store.store_image.attached? %>
+</div>

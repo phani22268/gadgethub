@@ -1,0 +1,2 @@
+// Replace the gallery content with filtered results
+document.getElementById('gallery-list').innerHTML = '<%= j render partial: "store_card", collection: @items, as: :item %>';

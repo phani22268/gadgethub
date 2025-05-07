@@ -1,0 +1,76 @@
+<div style="width: 100%; max-width: 900px; margin: auto; padding: 2rem; background-color: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+
+  <h2 style="font-size: 2rem; font-weight: bold; color: #333; margin-bottom: 1.5rem;">Your Cart</h2>
+
+  <% if @cart.line_items.any? %>
+    <ul style="list-style: none; padding: 0; margin: 0; max-width: 800px; margin-bottom: 1.5rem;">
+      <% @cart.line_items.each do |item| %>
+        <li style="background-color: #f9f9f9; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+          <div style="flex-grow: 1;">
+            <strong style="font-size: 1.2rem; color: #333;"><%= item.store.Gadget_name %></strong><br>
+            <span style="font-size: 1rem; color: #555;">Price: ₹<%= item.store.price %> | Quantity: <%= item.quantity %></span>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-weight: bold; font-size: 1rem; color: #007bff;">₹<%= item.store.price * item.quantity %></span>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+
+    <!-- Total Price -->
+    <p style="font-size: 1.2rem; font-weight: bold; color: #333;">
+      Total: ₹<%= @cart.total_price %>
+    </p>
+    <div class="home-cart-buttons" style="margin-bottom: 1rem;">
+    <!-- Home button -->
+    <%= link_to 'Continue Shopping', root_path, style: '
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      margin-right: 1rem;
+    ', onmouseover: "this.style.backgroundColor='#0056b3'; this.style.transform='scale(1.05)';", onmouseout: "this.style.backgroundColor='#007bff'; this.style.transform='scale(1)';" %>
+  
+    <!-- Empty Cart Button -->
+    <%= button_to 'Empty Cart', empty_cart_path(@cart), method: :delete, data: { confirm: 'Are you sure you want to empty your cart?' }, class: 'empty-cart-btn', style: '
+      padding: 0.75rem 1.5rem;
+      background-color: #f44336;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 1rem;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      margin-top: 1rem;
+    ', onmouseover: "this.style.backgroundColor='#d32f2f'; this.style.transform='scale(1.05)';", onmouseout: "this.style.backgroundColor='#f44336'; this.style.transform='scale(1)';" %>
+
+    <hr style="border: 1px solid #ddd; margin: 2rem 0;">
+
+
+    <%= link_to 'Proceed to Payment', new_payment_path, style: '
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #ff9800;
+  color: white;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1rem;
+  margin-top: 1rem;
+' %>
+
+  <% else %>
+    <p style="font-size: 1.2rem; color: #888;">Your cart is empty.</p>
+  <% end %>
+
+</div>

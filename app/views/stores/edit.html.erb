@@ -1,0 +1,109 @@
+<head>
+  <style>
+    /* Style the main container */
+    .edit-store-container {
+      width: 80%;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    /* Style the header */
+    .edit-store-container h1 {
+      font-size: 28px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    /* Style the links (Show this store and Back to stores) */
+    .edit-store-container a {
+      font-size: 16px;
+      color: #3498db;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      border: 1px solid #3498db;
+      transition: background-color 0.3s;
+    }
+
+    /* Hover effect for links */
+    .edit-store-container a:hover {
+      background-color: #3498db;
+      color: white;
+    }
+
+    /* Style the form section */
+    .form-container {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Style individual form input elements */
+    .form-container input[type="text"],
+    .form-container input[type="number"],
+    .form-container input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    /* Style the form submit button */
+    .form-container input[type="submit"] {
+      background-color: #3498db;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    /* Hover effect for submit button */
+    .form-container input[type="submit"]:hover {
+      background-color: #2980b9;
+    }
+
+    /* Add responsive design for small screens */
+    @media (max-width: 600px) {
+      .edit-store-container {
+        width: 90%;
+      }
+
+      .edit-store-container h1 {
+        font-size: 24px;
+      }
+      
+      .form-container input[type="text"],
+      .form-container input[type="number"],
+      .form-container input[type="file"] {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<!-- Main container for the page -->
+<div class="edit-store-container">
+  <h1>Editing store</h1>
+
+  <!-- Rendering the form partial for editing store -->
+  <%= render "form", store: @store %>
+
+  <br>
+
+  <div class="form-container">
+    <!-- Links to show the store or go back to the list of stores -->
+    <%= link_to "Show this store", @store, class: "btn btn-primary" %> |
+    <%= link_to "Back to stores", stores_path, class: "btn btn-secondary" %>
+  </div>
+</div>

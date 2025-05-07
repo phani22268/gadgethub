@@ -1,0 +1,18 @@
+<% content_for :title, "New Store" %>
+
+<!-- Heading Section -->
+<div style="max-width: 900px; margin: 0 auto; padding-top: 50px; text-align: center;">
+  <h1 style="font-size: 2.5rem; color: white; margin-bottom: 30px;">Create a New Store</h1>
+
+  <!-- Form Section -->
+  <div style="display: flex; justify-content: center;">
+    <div style="width: 80%; max-width: 600px; background-color: #f9f9f9; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+      <%= render "form", store: @store %>
+    </div>
+  </div>
+
+  <!-- Back to Stores Link -->
+  <div style="margin-top: 30px;">
+    <%= link_to "Back to Stores", stores_path, style: 'text-decoration: none; padding: 10px 20px; background-color: #6c757d; color: white; border-radius: 5px; font-weight: bold;' %>
+  </div>
+</div>
